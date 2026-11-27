@@ -10,6 +10,9 @@ Type the passage, move your car, and race for the fastest finish. Practice solo,
 
 ## 📖 Overview
 
+<img width="1725" height="851" alt="image" src="https://github.com/user-attachments/assets/a95faa49-e8a5-4b9f-9357-d3e27e8fe58d" />
+
+
 RaceType is a browser game where every correct character moves your car forward. In multiplayer, a Node.js server verifies keystrokes, synchronizes the countdown, and calculates finish positions for everyone in the race.
 
 ## ✨ Features
