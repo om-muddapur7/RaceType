@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RaceType is a real-time multiplayer typing racer.">
+  <title>RaceType | Typing Racing</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="shell header">
+    <a href="/" class="brand" aria-label="RaceType home"><span class="logo" aria-hidden="true">▰</span>Race<span>Type</span></a>
+    <nav aria-label="Main navigation"><button class="nav active" id="race-tab">Race</button><button class="nav" id="rank-tab">Rankings</button></nav>
+    <label class="identity"><span>Driver</span><input id="name" maxlength="20" aria-label="Driver name" placeholder="Your name" autocomplete="off"></label>
+  </div></header>
+  <main class="shell">
+    <section id="race-view">
+      <div class="intro"><div><div class="eyebrow"><i></i> TYPING RACING</div><h1>Type fast.<br><em>Finish first.</em></h1></div>
+      <p>Every keystroke moves your car. Hit the track solo or race other drivers in real time.</p></div>
+      <div class="layout">
+        <div class="main-column">
+          <section class="panel track-panel" aria-label="Race track">
+            <div class="panel-head"><h2><span class="marker">▥</span> Race track</h2><span class="status" id="phase">READY TO RACE</span></div>
+            <div class="track" id="track" aria-label="Racer positions"></div>
+            <div class="track-foot"><span id="mode-label">PRACTICE CIRCUIT</span><span id="progress">0% COMPLETE</span></div>
+          </section>
+          <section class="panel typing-panel">
+            <div class="panel-head"><h2><span class="marker">⌨</span> Typing lane</h2><span class="muted" id="typing-state">Waiting for race</span></div>
+            <div class="passage" id="passage" aria-label="Race passage"></div>
+            <label class="input-label" for="typing">Race input</label>
+            <input class="typing" id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start a race to begin typing" disabled>
+            <p class="hint" id="hint">If you miss a key, retry the highlighted character.</p>
+          </section>
+        </div>
+        <aside>
+          <section class="panel telemetry"><div class="panel-head"><h2><span class="marker">◴</span> Telemetry</h2></div>
+            <div class="metrics"><div><strong id="wpm">0</strong><span>WPM</span></div><div><strong id="accuracy">100<span>%</span></strong><span>ACCURACY</span></div></div>
+            <div class="clock"><span>ELAPSED</span><strong id="time">00:00</strong></div>
+          </section>
+          <section class="panel controls"><div class="panel-head"><h2><span class="marker">⚑</span> Race modes</h2></div>
+            <div class="actions">
+              <button id="practice" class="primary">Start practice</button>
+              <button id="match">Find a match</button>
+              <div class="divider"></div>
+              <button id="create">Create private room</button>
+              <form id="join-form"><input id="code" maxlength="6" placeholder="Room code" aria-label="Room code" required><button>Join</button></form>
+              <div id="lobby" hidden><p id="room-code"></p><button class="primary" id="start" hidden>Start room race</button></div>
+              <button id="leave" hidden>Leave race</button>
+              <p id="message" role="status" hidden></p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="rank-view" hidden>
+      <div class="intro"><div><div class="eyebrow"><i></i> COMPETITIVE RACING</div><h1>Driver <em>rankings.</em></h1></div><p>Quick Match finishes count toward shared rankings. Practice keeps a personal best on this device.</p></div>
+      <section class="panel"><div class="panel-head"><h2>Leaderboard</h2><select id="scope" aria-label="Ranking period"><option value="season">Current season</option><option value="all">All time</option><option value="practice">Practice best</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Driver</th><th>WPM</th><th>Accuracy</th><th>Season</th></tr></thead><tbody id="scores"></tbody></table><p class="empty" id="rank-message" role="status"></p></div></section>
+    </section>
+    <footer><span>RACETYPE</span><span id="connection" role="status">CONNECTING</span></footer>
+  </main>
+  <script type="module" src="/app.js?v=5"></script>
+</body>
+</html>
